@@ -1,4 +1,4 @@
-package pokeucsal;
+package pokeucsal.model;
 
 import java.time.Clock;
 import java.time.LocalTime;

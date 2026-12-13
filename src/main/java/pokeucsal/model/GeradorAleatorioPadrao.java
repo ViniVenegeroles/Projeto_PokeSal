@@ -1,4 +1,4 @@
-package pokeucsal;
+package pokeucsal.model;
 
 import java.util.Random;
 

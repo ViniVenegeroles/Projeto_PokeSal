@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.Test;
 
 import java.time.Clock;

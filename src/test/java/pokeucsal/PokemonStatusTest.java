@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,15 +17,10 @@ class PokemonStatusTest {
 
     @BeforeEach
     void setUp() {
-        Batalha.modoTeste = true;
-        registro = new RegistroEmMemoria();
+registro = new RegistroEmMemoria();
         p = new Pokemon("CharSal", new TipoFogo(), 50, 40, 160, 80, new Golpe[]{});
     }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    @Test
+@Test
     void testQueimaduraTiraUmDezesseisAvosDoHpMaximoPorTurno() {
         p.setQueimado(true);
         p.processarStatusFimDeTurno(registro);
@@ -130,24 +129,4 @@ class PokemonStatusTest {
         assertEquals(0, p.getGolpes().length);
     }
 
-    @Test
-    void testMensagensDeConsole() {
-        String saida = ConsoleTestes.comConsole(() -> {
-            p.setQueimado(true);
-            p.setEnvenenado(true);
-            p.setParalisado(true);
-            p.diminuirPrecisao(10);
-            p.processarStatusFimDeTurno(registro);
-            p.dano(30);
-            p.exibirSts();
-        });
-        assertTrue(saida.contains("CharSal foi queimado!"));
-        assertTrue(saida.contains("CharSal foi envenenado!"));
-        assertTrue(saida.contains("CharSal foi paralisado! Velocidade caiu."));
-        assertTrue(saida.contains("Precisão de CharSal Caiu Para 90%"));
-        assertTrue(saida.contains("Dano por Queimadura"));
-        assertTrue(saida.contains("Dano por Veneno Acumulado"));
-        assertTrue(saida.contains("CharSal recebeu"));
-        assertTrue(saida.contains("--- Status de CharSal ---"));
-    }
 }

@@ -1,4 +1,6 @@
-package pokeucsal;
+package pokeucsal.repository;
+
+import pokeucsal.model.*;
 
 /**
  * Os 6 Pokésals iniciais (1 BulbaSal, 2 CharSal, 3 SquirtSal, 4 ChikoSal, 5 CyndaSal, 6 TotoSal).

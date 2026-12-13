@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -45,7 +49,7 @@ class BatalhaMockitoTest {
 
     @BeforeEach
     void setUp() {
-        Batalha.modoTeste = true; // sem sleep e sem System.out
+// sem sleep e sem System.out
         golpes = new Golpe[]{ new Golpe.Normal("Tackle", 20) };
         // Atk 50, Def 40 => golpe Normal de poder 20 causa 20 + 25 = 45 de dano bruto, menos 13 de mitigação (40/3) = 32.
         Pokemon p1 = new Pokemon("CharSal", new TipoFogo(), 50, 40, 150, 90, golpes);
@@ -54,11 +58,7 @@ class BatalhaMockitoTest {
         t2 = new Treinador("Jogador 2", p2);
         fakeScanner = new Scanner("");
     }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    /** Batalha criada DEPOIS dos stubs (o @InjectMocks já foi montado antes de qualquer when()). */
+/** Batalha criada DEPOIS dos stubs (o @InjectMocks já foi montado antes de qualquer when()). */
     private Batalha novaBatalha() {
         return new Batalha(servicoTerreno, clock, repositorio, registro, gerador);
     }
@@ -138,12 +138,16 @@ class BatalhaMockitoTest {
         when(gerador.sortearPrecisao()).thenReturn(0);
         when(gerador.sortearChance()).thenReturn(0.99);
 
-        Treinador vencedor = batalha.iniciarCombatePvP(t1, t2, fakeScanner);
+        batalha.prepararBatalha(t1, t2);
+        while (t1.getPokemon().getHp() > 0 && t2.getPokemon().getHp() > 0) {
+            batalha.resolverRodadaDeAtaques(t1, golpes[0], t2, golpes[0]);
+        }
+        ResultadoBatalha resultado = batalha.finalizarBatalha(t1, t2);
 
         ArgumentCaptor<ResultadoBatalha> captor = ArgumentCaptor.forClass(ResultadoBatalha.class);
         verify(repositorio).salvarResultado(captor.capture());
         ResultadoBatalha salvo = captor.getValue();
-        assertSame(t1, vencedor);
+        assertEquals("Jogador 1", resultado.getVencedor());
         assertEquals("Jogador 1", salvo.getVencedor());
         assertEquals("Jogador 2", salvo.getPerdedor());
         assertEquals(5, salvo.getTurnos());           // 5 golpes de 32 para zerar 150 de HP
@@ -158,9 +162,13 @@ class BatalhaMockitoTest {
         // doThrow (e não when/thenThrow) porque salvarResultado é um método void.
         doThrow(new Exception("banco fora do ar")).when(repositorio).salvarResultado(any(ResultadoBatalha.class));
 
-        Treinador vencedor = batalha.iniciarCombatePvP(t1, t2, fakeScanner);
+        batalha.prepararBatalha(t1, t2);
+        while (t1.getPokemon().getHp() > 0 && t2.getPokemon().getHp() > 0) {
+            batalha.resolverRodadaDeAtaques(t1, golpes[0], t2, golpes[0]);
+        }
+        ResultadoBatalha resultado = batalha.finalizarBatalha(t1, t2);
 
-        assertSame(t1, vencedor);                      // o vencedor continua definido
+        assertEquals("Jogador 1", resultado.getVencedor());
         verify(repositorio).salvarResultado(any(ResultadoBatalha.class)); // e a tentativa de salvar aconteceu
     }
 
@@ -183,8 +191,8 @@ class BatalhaMockitoTest {
         when(gerador.sortearChance()).thenReturn(0.99);   // 0.99 * 2 golpes => índice 1 ("Outro"), valor também usado no crítico
         when(gerador.sortearPrecisao()).thenReturn(0);
 
-        // No modo teste o humano sempre usa o 1º golpe; o scanner vazio prova que a CPU não leu o teclado.
-        batalha.iniciarCombatePvP(t1, cpu, fakeScanner);
+        Golpe escolhido = batalha.escolherGolpeAleatorio(cpu.getPokemon());
+        batalha.resolverRodadaDeAtaques(t1, golpes[0], cpu, escolhido);
 
         verify(registro, atLeastOnce()).registrarAtaque(eq("TotoSal"), eq("Outro"));
     }

@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,14 +16,9 @@ class PokemonTest {
 
     @BeforeEach
     void setUp() {
-        Batalha.modoTeste = true;
-        p = new Pokemon("CharSal", new TipoFogo(), 50, 40, 150, 80, new Golpe[]{});
+p = new Pokemon("CharSal", new TipoFogo(), 50, 40, 150, 80, new Golpe[]{});
     }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    @Test
+@Test
     void testAntidotoDevolveAVelocidadePerdidaNaParalisia() {
         p.setParalisado(true);
         assertEquals(60, p.getSpd());   // 80 * 0.75

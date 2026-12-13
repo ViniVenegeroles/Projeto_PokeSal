@@ -1,4 +1,4 @@
-package pokeucsal;
+package pokeucsal.model;
 public interface RegistroBatalha {
     void registrarAtaque(String atacante, String golpe);
     void registrarDano(String defensor, int dano);

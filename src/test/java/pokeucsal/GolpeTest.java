@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,17 +29,12 @@ class GolpeTest {
 
     @BeforeEach
     void setUp() {
-        Batalha.modoTeste = true;
-        Golpe[] nenhum = {};
+Golpe[] nenhum = {};
         fogo = new Pokemon("CharSal", new TipoFogo(), 50, 40, 150, 90, nenhum);
         planta = new Pokemon("BulbaSal", new TipoPlanta(), 50, 40, 150, 80, nenhum);
         agua = new Pokemon("SquirtSal", new TipoAgua(), 50, 40, 150, 70, nenhum);
     }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    @Test
+@Test
     void testBuffAumentaAtributosCobraPrecisaoENaoCausaDano() {
         new Golpe.Buff("Dança das Chamas").executar(fogo, planta, Terrenos.NEUTRO, gerador, registro);
 

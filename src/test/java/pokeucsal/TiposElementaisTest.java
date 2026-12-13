@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,14 +15,7 @@ class TiposElementaisTest {
     private final TipoPoke fogo = new TipoFogo();
     private final TipoPoke agua = new TipoAgua();
     private final TipoPoke planta = new TipoPlanta();
-
-    @BeforeEach
-    void setUp() { Batalha.modoTeste = true; }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    private static Pokemon pokemon(TipoPoke tipo) {
+private static Pokemon pokemon(TipoPoke tipo) {
         return new Pokemon("Alvo", tipo, 50, 40, 100, 30, new Golpe[]{});
     }
 
@@ -80,19 +77,4 @@ class TiposElementaisTest {
         assertEquals(25, p.getSpd());
     }
 
-    @Test
-    void testBuffEDebuffAvisamNoConsole() {
-        Pokemon alvo = pokemon(fogo);
-        String saida = ConsoleTestes.comConsole(() -> {
-            fogo.apBf(alvo); fogo.apDb(alvo);
-            agua.apBf(alvo); agua.apDb(alvo);
-            planta.apBf(alvo); planta.apDb(alvo);
-        });
-        assertTrue(saida.contains("Efeito Único (Fogo): O Ataque de Alvo subiu"));
-        assertTrue(saida.contains("Efeito Único (Fogo): A Defesa de Alvo foi reduzida"));
-        assertTrue(saida.contains("Efeito Único (Água): A Velocidade de Alvo subiu"));
-        assertTrue(saida.contains("Efeito Único (Água): O Ataque de Alvo foi reduzido"));
-        assertTrue(saida.contains("Efeito Único (Planta): A Defesa de Alvo subiu"));
-        assertTrue(saida.contains("Efeito Único (Planta): A Velocidade de Alvo foi reduzida"));
-    }
 }

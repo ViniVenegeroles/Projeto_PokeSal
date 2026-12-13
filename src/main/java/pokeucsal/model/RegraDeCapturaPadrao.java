@@ -1,4 +1,4 @@
-package pokeucsal;
+package pokeucsal.model;
 
 /**
  * Captura com risco: dá certo em 70% das tentativas. O sorteio vem do GeradorAleatorio injetado

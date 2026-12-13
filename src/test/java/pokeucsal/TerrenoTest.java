@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,14 +29,7 @@ class TerrenoTest {
     @Mock ClienteClima clienteClima; // o clima real de Salvador: mockado para o teste não depender de internet
     @Mock RepositorioResultados repositorio;
     @Mock RegistroBatalha registro;
-
-    @BeforeEach
-    void setUp() { Batalha.modoTeste = true; }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    @Test
+@Test
     void testAsfaltoQuenteApenasDuranteODia() throws Exception {
         // Céu limpo o tempo todo: o que muda entre os dois instantes é só o horário (o Clock injetado).
         when(clienteClima.obterObservacaoAtual()).thenReturn(new ObservacaoClima(0, 5, 0.0));

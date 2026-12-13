@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,13 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Os 6 iniciais (regra 1 das Fases 01/02) e a garantia de que cada chamada devolve um objeto novo. */
 class CatalogoPokemonTest {
     private static final String[] NOMES = { "BulbaSal", "CharSal", "SquirtSal", "ChikoSal", "CyndaSal", "TotoSal" };
-    @BeforeEach
-    void setUp() { Batalha.modoTeste = true; }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    private static final String[] TIPOS = { "Planta", "Fogo", "Água", "Planta", "Fogo", "Água" };
+private static final String[] TIPOS = { "Planta", "Fogo", "Água", "Planta", "Fogo", "Água" };
 
     @Test
     void testOsSeisIniciaisTemNomeTipoEQuatroGolpes() {

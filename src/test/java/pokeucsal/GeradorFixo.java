@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 /**
  * GeradorAleatorio de mentira que devolve sempre os mesmos valores.
  * precisao: o golpe erra se precisao >= precisão do atacante (0 = sempre acerta, 100 = sempre erra).

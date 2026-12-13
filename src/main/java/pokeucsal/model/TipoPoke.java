@@ -1,4 +1,5 @@
-package pokeucsal;
+package pokeucsal.model;
+
 public interface TipoPoke {
     String getNomeTipo();
     double calcMult(TipoPoke defensor);
