@@ -79,6 +79,6 @@ O relatório HTML de cobertura é gerado em `target/site/jacoco/index.html`.
 
 ## Documentação e Javadoc
 
-- **Javadoc online (GitHub Pages)**: [Acessar Javadoc](https://<usuario>.github.io/<repositorio>/)
+- **Javadoc online (GitHub Pages)**: [Acessar Javadoc](https://vinivenegeroles.github.io/Projeto_PokeSal/javadoc/)
 - **Javadoc atual**: gerado em [`javadoc/index.html`](javadoc/index.html) a partir de `src/main/java` (`pokeucsal`, `model`, `dto`, `repository`, `service`, `controller`).
 - **Documentos históricos (`Doc/`)**: os arquivos dentro de `Doc/` pertencem às etapas anteriores do projeto (Unidade 01 e Unidade 02) e são mantidos apenas como registro histórico.
