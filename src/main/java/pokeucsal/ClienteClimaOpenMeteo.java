@@ -13,7 +13,6 @@ import java.util.regex.Pattern;
 
 /**
  * Consulta o clima ATUAL de Salvador na API gratuita Open-Meteo (https://open-meteo.com), sem chave de API.
- *
  * Por quê sem biblioteca de JSON: só precisamos de 3 números do bloco "current"; assim o pom.xml não muda.
  */
 public class ClienteClimaOpenMeteo implements ClienteClima {

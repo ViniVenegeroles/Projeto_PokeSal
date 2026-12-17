@@ -15,7 +15,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Clock;
-import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -45,18 +44,15 @@ class BatalhaMockitoTest {
     private Treinador t1;
     private Treinador t2;
     private Golpe[] golpes;
-    private Scanner fakeScanner;
 
     @BeforeEach
     void setUp() {
-// sem sleep e sem System.out
         golpes = new Golpe[]{ new Golpe.Normal("Tackle", 20) };
         // Atk 50, Def 40 => golpe Normal de poder 20 causa 20 + 25 = 45 de dano bruto, menos 13 de mitigação (40/3) = 32.
         Pokemon p1 = new Pokemon("CharSal", new TipoFogo(), 50, 40, 150, 90, golpes);
         Pokemon p2 = new Pokemon("BulbaSal", new TipoPlanta(), 50, 40, 150, 80, golpes);
         t1 = new Treinador("Jogador 1", p1);
         t2 = new Treinador("Jogador 2", p2);
-        fakeScanner = new Scanner("");
     }
 /** Batalha criada DEPOIS dos stubs (o @InjectMocks já foi montado antes de qualquer when()). */
     private Batalha novaBatalha() {

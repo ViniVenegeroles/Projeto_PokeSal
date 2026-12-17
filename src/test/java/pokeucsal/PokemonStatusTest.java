@@ -129,4 +129,27 @@ registro = new RegistroEmMemoria();
         assertEquals(0, p.getGolpes().length);
     }
 
+    @Test
+    void testParalisiaNaoAcumulaERestaurarDesfazTudo() {
+        p.setParalisado(true);
+        p.setParalisado(true);
+        assertEquals(60, p.getSpd());
+
+        p.getTipo().apBf(p); // Fogo: atk +10, def -5
+        p.diminuirPrecisao(10);
+        p.setQueimado(true);
+        p.dano(100);
+
+        p.restaurar();
+
+        assertEquals(50, p.getAtk());
+        assertEquals(40, p.getDef());
+        assertEquals(80, p.getSpd());
+        assertEquals(100, p.getPrecisao());
+        assertEquals(160, p.getHp());
+        assertFalse(p.isQueimado());
+        assertFalse(p.isParalisado());
+        assertFalse(p.isEnvenenado());
+    }
+
 }

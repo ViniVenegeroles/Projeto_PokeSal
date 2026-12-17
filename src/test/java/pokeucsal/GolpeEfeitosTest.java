@@ -92,6 +92,7 @@ private static Pokemon pokemon(String nome, TipoPoke tipo) {
             Pokemon alvo = pokemon("Alvo", new TipoPlanta());
             golpe.executar(pokemon("CharSal", new TipoFogo()), alvo, Terrenos.NEUTRO, ERRA, registro);
             assertEquals(150, alvo.getHp());
+            assertEquals(40, alvo.getDef());
         }
         assertEquals(0, registro.eventos.stream().filter(e -> e.startsWith("dano:")).count());
     }

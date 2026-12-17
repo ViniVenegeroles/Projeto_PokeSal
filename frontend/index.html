@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeUCSAL - Arena e Torneio Web</title>
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/arena.css" />
+    <link rel="stylesheet" href="./styles/torneio.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-brand">
+            <h1>PokeUCSAL</h1>
+            <span class="badge badge-neutral">Arquitetura Web HTTP/JSON</span>
+        </div>
+        <div class="topbar-meta" id="topbar-terreno">
+            <span class="meta-label">Terreno:</span>
+            <strong id="header-terreno-nome">Carregando...</strong>
+            <span class="meta-sep">|</span>
+            <span id="header-terreno-efeito" class="muted">Consultando API...</span>
+        </div>
+        <nav class="topbar-nav" aria-label="Navegação principal">
+            <button type="button" class="btn btn-secondary" id="nav-menu">Menu</button>
+            <button type="button" class="btn btn-secondary" id="nav-arena" disabled>Arena</button>
+            <button type="button" class="btn btn-secondary" id="nav-torneio" disabled>Torneio</button>
+            <button type="button" class="btn btn-secondary" id="nav-captura">Captura</button>
+        </nav>
+    </header>
+
+    <div id="global-banner" class="banner hidden" role="alert"></div>
+
+    <main class="container">
+        <section id="view-menu" class="view-section"></section>
+        <section id="view-arena" class="view-section hidden"></section>
+        <section id="view-torneio" class="view-section hidden"></section>
+        <section id="view-captura" class="view-section hidden"></section>
+    </main>
+
+    <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

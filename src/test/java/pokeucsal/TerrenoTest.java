@@ -2,10 +2,7 @@ package pokeucsal;
 
 import pokeucsal.model.*;
 import pokeucsal.repository.*;
-import pokeucsal.dto.*;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -14,32 +11,42 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class TerrenoTest {
-    // Relógios FIXOS (reais) em vez de mock de Clock: LocalTime.now(clock) precisa de instant() e getZone() de verdade.
     private static final Clock DIA = Clock.fixed(Instant.parse("2026-11-10T15:00:00Z"), ZoneOffset.UTC);
     private static final Clock NOITE = Clock.fixed(Instant.parse("2026-11-10T23:00:00Z"), ZoneOffset.UTC);
 
     @Mock GeradorAleatorio gerador;
     @Mock ServicoTerreno servicoTerreno;
-    @Mock ClienteClima clienteClima; // o clima real de Salvador: mockado para o teste não depender de internet
     @Mock RepositorioResultados repositorio;
     @Mock RegistroBatalha registro;
-@Test
-    void testAsfaltoQuenteApenasDuranteODia() throws Exception {
-        // Céu limpo o tempo todo: o que muda entre os dois instantes é só o horário (o Clock injetado).
-        when(clienteClima.obterObservacaoAtual()).thenReturn(new ObservacaoClima(0, 5, 0.0));
-        ServicoTerreno servico = new ServicoTerrenoClima(clienteClima);
 
-        assertEquals(Terrenos.ASFALTO_QUENTE, servico.obterTerrenoAtual(DIA));
-        // De noite o Asfalto Quente não existe (regra 2.2): o terreno cai no neutro, nunca em Asfalto.
-        assertEquals(Terrenos.NEUTRO, servico.obterTerrenoAtual(NOITE));
-        // DIA e NOITE ficam a 8h um do outro, então o cache de 10 min expirou e o cliente foi consultado 2 vezes.
-        verify(clienteClima, times(2)).obterObservacaoAtual();
+    private static Clock as(String horaUtc) {
+        return Clock.fixed(Instant.parse("2026-11-13T" + horaUtc + "Z"), ZoneOffset.UTC);
+    }
+
+    @Test
+    void testFronteirasDoDiaEDisponibilidadeDeAsfaltoQuente() {
+        assertFalse(Terrenos.ehDia(as("05:59:00")));
+        assertTrue(Terrenos.ehDia(as("06:00:00")));
+        assertTrue(Terrenos.ehDia(as("17:59:00")));
+        assertFalse(Terrenos.ehDia(as("18:00:00")));
+        assertFalse(Terrenos.ehDia(as("00:00:00")));
+
+        List<String> dia = Terrenos.disponiveis(true);
+        assertEquals(3, dia.size());
+        assertTrue(dia.contains(Terrenos.ASFALTO_QUENTE));
+
+        List<String> noite = Terrenos.disponiveis(false);
+        assertEquals(2, noite.size());
+        assertFalse(noite.contains(Terrenos.ASFALTO_QUENTE));
+        assertTrue(noite.contains(Terrenos.PISO_ESCORREGADIO));
+        assertTrue(noite.contains(Terrenos.CANTEIRO_CENTRAL));
     }
 
     @Test

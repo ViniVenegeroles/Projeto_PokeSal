@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class TorneioTest {
@@ -24,10 +25,10 @@ class TorneioTest {
     @BeforeEach
     void setUp() {
         Golpe[] g = { new Golpe.Normal("Tackle", 20) };
-        a = new Treinador("A", new Pokemon("CharSal", new TipoFogo(), 50, 40, 150, 90, g));
-        b = new Treinador("B", new Pokemon("BulbaSal", new TipoPlanta(), 50, 40, 150, 80, g));
-        c = new Treinador("C", new Pokemon("SquirtSal", new TipoAgua(), 50, 40, 150, 70, g));
-        d = new Treinador("D", new Pokemon("TotoSal", new TipoAgua(), 50, 40, 150, 60, g));
+        a = new Treinador("A", new Pokemon("CharSal", new TipoFogo(), 50, 40, 150, 90, g), false);
+        b = new Treinador("B", new Pokemon("BulbaSal", new TipoPlanta(), 50, 40, 150, 80, g), true);
+        c = new Treinador("C", new Pokemon("SquirtSal", new TipoAgua(), 50, 40, 150, 70, g), true);
+        d = new Treinador("D", new Pokemon("TotoSal", new TipoAgua(), 50, 40, 150, 60, g), true);
     }
 
     private Torneio torneio(List<Treinador> participantes) {
@@ -73,5 +74,23 @@ class TorneioTest {
         assertEquals("Final", Torneio.nomeDaFase(2));
         assertEquals("Semifinal", Torneio.nomeDaFase(4));
         assertEquals("Quartas de Final", Torneio.nomeDaFase(8));
+    }
+
+    @Test
+    void testCapturaComSucessoFalhaERegraDeCpu() throws Exception {
+        Torneio t = torneio(List.of(a, b, c, d));
+
+        when(regra.capturaTemSucesso(b.getPokemon())).thenReturn(true);
+        assertTrue(t.tentarCaptura(a, b));
+        assertEquals(2, a.getEquipe().size());
+        verify(repositorio).salvarCaptura("A", "BulbaSal");
+        verify(notificador).notificarCaptura("A", "BulbaSal");
+
+        when(regra.capturaTemSucesso(c.getPokemon())).thenReturn(false);
+        assertFalse(t.tentarCaptura(a, c));
+        assertEquals(2, a.getEquipe().size());
+
+        assertFalse(t.tentarCaptura(b, a));
+        verifyNoMoreInteractions(regra, repositorio, notificador);
     }
 }
