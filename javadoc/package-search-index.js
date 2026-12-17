@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"pokeucsal"}];updateSearchResults();
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"pokeucsal"},{"l":"pokeucsal.controller"},{"l":"pokeucsal.dto"},{"l":"pokeucsal.model"},{"l":"pokeucsal.repository"},{"l":"pokeucsal.service"}];updateSearchResults();
