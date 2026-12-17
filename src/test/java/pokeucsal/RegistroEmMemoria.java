@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import java.util.ArrayList;
 import java.util.List;
 

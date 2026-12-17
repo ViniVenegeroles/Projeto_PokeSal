@@ -34,17 +34,14 @@
     </dependencies>
     <build>
         <plugins>
-            <!-- O Surefire padrão do Maven (2.12.x) NÃO enxerga testes JUnit 5: sem isto o "mvn test" roda 0 testes. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
                 <configuration>
-                    <!-- @{argLine} mantém o agente do JaCoCo; a flag do Byte Buddy é uma rede de segurança para JDKs mais novos que o Mockito conhece. -->
                     <argLine>@{argLine} -Dnet.bytebuddy.experimental=true -XX:+EnableDynamicAgentLoading</argLine>
                 </configuration>
             </plugin>
-            <!-- Cobertura exigida na Fase 03 (4.4). Relatório HTML em target/site/jacoco/index.html após "mvn test". -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -59,8 +56,6 @@
                         <phase>test</phase>
                         <goals><goal>report</goal></goals>
                     </execution>
-                    <!-- Meta da Fase 03 (4.4): 80% de linhas e 70% de branches. Roda em "mvn verify" e FALHA o build se não atingir.
-                         O Main (menu de console, sem regra de negócio) fica fora da conta. -->
                     <execution>
                         <id>check</id>
                         <phase>verify</phase>

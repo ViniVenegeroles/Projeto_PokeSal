@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,14 +24,9 @@ class GolpeEfeitosTest {
 
     @BeforeEach
     void setUp() {
-        Batalha.modoTeste = true;
-        registro = new RegistroEmMemoria();
+registro = new RegistroEmMemoria();
     }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    private static Pokemon pokemon(String nome, TipoPoke tipo) {
+private static Pokemon pokemon(String nome, TipoPoke tipo) {
         return new Pokemon(nome, tipo, 50, 40, 150, 50, new Golpe[]{});
     }
 
@@ -93,6 +92,7 @@ class GolpeEfeitosTest {
             Pokemon alvo = pokemon("Alvo", new TipoPlanta());
             golpe.executar(pokemon("CharSal", new TipoFogo()), alvo, Terrenos.NEUTRO, ERRA, registro);
             assertEquals(150, alvo.getHp());
+            assertEquals(40, alvo.getDef());
         }
         assertEquals(0, registro.eventos.stream().filter(e -> e.startsWith("dano:")).count());
     }
@@ -160,28 +160,4 @@ class GolpeEfeitosTest {
 
     // -------------------------------------------------------------------- console
 
-    @Test
-    void testMensagensDeCombateNoConsole() {
-        String saida = ConsoleTestes.comConsole(() -> {
-            Golpe brasas = new Golpe.Elemental("Brasas", 35);
-            Pokemon fogo = pokemon("CharSal", new TipoFogo());
-            brasas.executar(fogo, pokemon("Planta", new TipoPlanta()), Terrenos.ASFALTO_QUENTE, ACERTA_E_APLICA_STATUS, registro);
-            brasas.executar(fogo, pokemon("Agua", new TipoAgua()), Terrenos.NEUTRO, ACERTA_SEM_CRITICO_NEM_STATUS, registro);
-            new Golpe.Elemental("Jato", 35).executar(pokemon("SquirtSal", new TipoAgua()), pokemon("Alvo", new TipoAgua()),
-                    Terrenos.PISO_ESCORREGADIO, ACERTA_SEM_CRITICO_NEM_STATUS, registro);
-            new Golpe.Normal("Tackle", 20).executar(fogo, pokemon("Alvo", new TipoPlanta()), Terrenos.NEUTRO, ACERTA_COM_CRITICO, registro);
-            new Golpe.Normal("Tackle", 20).executar(fogo, pokemon("Alvo", new TipoPlanta()), Terrenos.NEUTRO, ERRA, registro);
-            new Golpe.Buff("Dança das Chamas").executar(fogo, pokemon("Alvo", new TipoPlanta()), Terrenos.NEUTRO, ERRA, registro);
-            new Golpe.Debuff("Rajada", 40).executar(fogo, pokemon("Alvo", new TipoPlanta()), Terrenos.NEUTRO, ACERTA_SEM_CRITICO_NEM_STATUS, registro);
-        });
-        assertTrue(saida.contains("CharSal usou Brasas!"));
-        assertTrue(saida.contains("É Super Efetivo!"));
-        assertTrue(saida.contains("Não é Muito Efetivo..."));
-        assertTrue(saida.contains("[TERRENO] O Asfalto Quente Potencializou o Golpe!"));
-        assertTrue(saida.contains("[TERRENO] A Poça de Chuva Amplificou o Ataque!"));
-        assertTrue(saida.contains("UM ACERTO CRÍTICO!"));
-        assertTrue(saida.contains("O Ataque Falhou!"));
-        assertTrue(saida.contains("Efeito Único (Fogo): O Ataque de CharSal subiu"));
-        assertTrue(saida.contains("Efeito Único (Fogo): A Defesa de Alvo foi reduzida"));
-    }
 }

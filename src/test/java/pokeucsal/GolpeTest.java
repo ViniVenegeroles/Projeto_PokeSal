@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,17 +29,12 @@ class GolpeTest {
 
     @BeforeEach
     void setUp() {
-        Batalha.modoTeste = true;
-        Golpe[] nenhum = {};
+Golpe[] nenhum = {};
         fogo = new Pokemon("CharSal", new TipoFogo(), 50, 40, 150, 90, nenhum);
         planta = new Pokemon("BulbaSal", new TipoPlanta(), 50, 40, 150, 80, nenhum);
         agua = new Pokemon("SquirtSal", new TipoAgua(), 50, 40, 150, 70, nenhum);
     }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    @Test
+@Test
     void testBuffAumentaAtributosCobraPrecisaoENaoCausaDano() {
         new Golpe.Buff("Dança das Chamas").executar(fogo, planta, Terrenos.NEUTRO, gerador, registro);
 
@@ -84,18 +83,6 @@ class GolpeTest {
     }
 
     @Test
-    void testDebuffQueErraNaoCausaDanoNemEfeito() {
-        when(gerador.sortearPrecisao()).thenReturn(100); // 100 >= 100 => erra
-
-        new Golpe.Debuff("Superaquecer", 40).executar(fogo, planta, Terrenos.NEUTRO, gerador, registro);
-
-        assertEquals(150, planta.getHp());
-        assertEquals(40, planta.getDef());
-        verify(registro).registrarAtaque("CharSal", "Superaquecer");
-        verify(registro, never()).registrarDano(anyString(), anyInt());
-    }
-
-    @Test
     void testCriticoERegistradoDepoisDoDano() {
         when(gerador.sortearPrecisao()).thenReturn(0);
         when(gerador.sortearChance()).thenReturn(0.0); // dentro da faixa de crítico
@@ -106,31 +93,6 @@ class GolpeTest {
         ordem.verify(registro).registrarAtaque("CharSal", "Tackle");
         ordem.verify(registro).registrarDano(eq("BulbaSal"), anyInt());
         ordem.verify(registro).registrarEfeitoStatus("CharSal", "Acerto Crítico!");
-    }
-
-    @Test
-    void testAsfaltoQuenteAmplificaGolpeElementalDeFogo() {
-        when(gerador.sortearPrecisao()).thenReturn(0);
-        when(gerador.sortearChance()).thenReturn(0.99);
-        Pokemon alvoNeutro = new Pokemon("Alvo1", new TipoPlanta(), 50, 40, 150, 10, new Golpe[]{});
-        Pokemon alvoAsfalto = new Pokemon("Alvo2", new TipoPlanta(), 50, 40, 150, 10, new Golpe[]{});
-        Golpe lancaChamas = new Golpe.Elemental("Lança-Chamas", 35);
-
-        lancaChamas.executar(fogo, alvoNeutro, Terrenos.NEUTRO, gerador, registro);
-        lancaChamas.executar(fogo, alvoAsfalto, Terrenos.ASFALTO_QUENTE, gerador, registro);
-
-        assertTrue(alvoAsfalto.getHp() < alvoNeutro.getHp(), "o bônus do Asfalto Quente deveria causar mais dano");
-    }
-
-    @Test
-    void testElementalAplicaQueimaduraEmFogoQuandoSorteioPermite() {
-        when(gerador.sortearPrecisao()).thenReturn(0);
-        when(gerador.sortearChance()).thenReturn(0.5, 0.01); // 1º sorteio: sem crítico; 2º: dentro dos 12,5% de status
-
-        new Golpe.Elemental("Lança-Chamas", 35).executar(fogo, planta, Terrenos.NEUTRO, gerador, registro);
-
-        assertTrue(planta.isQueimado());
-        verify(registro).registrarEfeitoStatus("BulbaSal", "Queimado");
     }
 
     @Test

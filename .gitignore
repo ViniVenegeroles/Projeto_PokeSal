@@ -7,3 +7,6 @@
 
 # Saída de compilação
 /out/
+
+# Frontend dependencies
+node_modules/

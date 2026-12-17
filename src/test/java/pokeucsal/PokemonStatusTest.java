@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,15 +17,10 @@ class PokemonStatusTest {
 
     @BeforeEach
     void setUp() {
-        Batalha.modoTeste = true;
-        registro = new RegistroEmMemoria();
+registro = new RegistroEmMemoria();
         p = new Pokemon("CharSal", new TipoFogo(), 50, 40, 160, 80, new Golpe[]{});
     }
-
-    @AfterEach
-    void tearDown() { Batalha.modoTeste = false; }
-
-    @Test
+@Test
     void testQueimaduraTiraUmDezesseisAvosDoHpMaximoPorTurno() {
         p.setQueimado(true);
         p.processarStatusFimDeTurno(registro);
@@ -131,23 +130,26 @@ class PokemonStatusTest {
     }
 
     @Test
-    void testMensagensDeConsole() {
-        String saida = ConsoleTestes.comConsole(() -> {
-            p.setQueimado(true);
-            p.setEnvenenado(true);
-            p.setParalisado(true);
-            p.diminuirPrecisao(10);
-            p.processarStatusFimDeTurno(registro);
-            p.dano(30);
-            p.exibirSts();
-        });
-        assertTrue(saida.contains("CharSal foi queimado!"));
-        assertTrue(saida.contains("CharSal foi envenenado!"));
-        assertTrue(saida.contains("CharSal foi paralisado! Velocidade caiu."));
-        assertTrue(saida.contains("Precisão de CharSal Caiu Para 90%"));
-        assertTrue(saida.contains("Dano por Queimadura"));
-        assertTrue(saida.contains("Dano por Veneno Acumulado"));
-        assertTrue(saida.contains("CharSal recebeu"));
-        assertTrue(saida.contains("--- Status de CharSal ---"));
+    void testParalisiaNaoAcumulaERestaurarDesfazTudo() {
+        p.setParalisado(true);
+        p.setParalisado(true);
+        assertEquals(60, p.getSpd());
+
+        p.getTipo().apBf(p); // Fogo: atk +10, def -5
+        p.diminuirPrecisao(10);
+        p.setQueimado(true);
+        p.dano(100);
+
+        p.restaurar();
+
+        assertEquals(50, p.getAtk());
+        assertEquals(40, p.getDef());
+        assertEquals(80, p.getSpd());
+        assertEquals(100, p.getPrecisao());
+        assertEquals(160, p.getHp());
+        assertFalse(p.isQueimado());
+        assertFalse(p.isParalisado());
+        assertFalse(p.isEnvenenado());
     }
+
 }

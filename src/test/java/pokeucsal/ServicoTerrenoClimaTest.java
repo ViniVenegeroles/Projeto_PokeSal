@@ -1,5 +1,9 @@
 package pokeucsal;
 
+import pokeucsal.model.*;
+import pokeucsal.repository.*;
+import pokeucsal.dto.*;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -93,16 +97,14 @@ class ServicoTerrenoClimaTest {
 
     @Test
     void testFalhaNaoDerrubaABatalhaQueCaiNoTerrenoNeutro() throws Exception {
-        Batalha.modoTeste = true;
-        try {
+try {
             when(cliente.obterObservacaoAtual()).thenThrow(new IOException("sem internet"));
             Batalha batalha = new Batalha(servico, DIA, repositorio, null, null);
             assertEquals(Terrenos.NEUTRO, batalha.getClimaAtual());
             // Uma consulta no construtor; a falha é guardada, então nenhuma chamada extra à API.
             verify(cliente, atLeastOnce()).obterObservacaoAtual();
         } finally {
-            Batalha.modoTeste = false;
-        }
+}
     }
 
     @Test
